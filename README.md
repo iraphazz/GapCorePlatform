@@ -3,6 +3,13 @@
 Plataforma modular que une **CRM**, **Prospecção** e uma **rede Social** interna sob um único
 shell em estética *Liquid Glass* (inspirada no Apple macOS 27 UI Kit), com roxo como cor da marca.
 
+- 🗂️ **CRM completo** — funis, negociações, contatos e empresas, com quadro arrastável
+- 📇 **Prospecção e importação** de leads por planilha ou link
+- 💬 **Rede social interna** e chat por contato/negociação
+- 🔐 **Login seguro** por sessão em cookie `HttpOnly`, com entrada opcional pelo Google
+- 🧩 **Módulos plugáveis** — cada extensão se registra sozinha, sem tocar no shell
+- ✨ **Interface "Liquid Glass"** — refração real de borda e tema que se adapta por módulo
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173
