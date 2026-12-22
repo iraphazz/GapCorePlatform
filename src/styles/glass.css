@@ -1,0 +1,274 @@
+/*
+ * Liquid glass surface.
+ *
+ * The pointer light is split in two:
+ *  - static sheen + rim painted once in ::before / ::after;
+ *  - moving specular + rim highlight in `.glass__fx` / `.glass__rim`, small
+ *    composited blobs the proximity engine (core/motion/proximity.ts) only
+ *    *translates* — so following the cursor never repaints the panel. They exist
+ *    only while the pointer is near (`.is-lit`).
+ */
+.glass {
+  --r: var(--r-lg);
+  --tint: var(--glass-tint);
+  --blur: var(--glass-blur);
+
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r);
+  background:
+    linear-gradient(180deg, hsl(0 0% 100% / 0.07), hsl(0 0% 100% / 0.015) 42%, hsl(0 0% 100% / 0.03)),
+    var(--tint);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat));
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  transition:
+    box-shadow var(--dur-3) var(--ease-out),
+    background-color var(--dur-3) var(--ease-out);
+}
+
+/* Static sheen from the top edge */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    hsl(0 0% 100% / 0.06),
+    transparent 60%
+  );
+}
+
+/* Static rim: 1px border lit from the top-left */
+.glass::after,
+.glass__rim {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.glass::after {
+  background: linear-gradient(160deg, hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.04) 40%, hsl(0 0% 100% / 0.1));
+  opacity: 0.55;
+}
+
+/* Moving light — hidden unless the pointer is near */
+.glass__fx,
+.glass__rim {
+  display: none;
+  overflow: hidden;
+}
+
+.glass__fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass.is-lit > .glass__fx,
+.glass.is-lit > .glass__rim {
+  display: block;
+}
+
+.glass__fx > i,
+.glass__rim > i {
+  position: absolute;
+  left: -65px;
+  top: -65px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Optional extra light (e.g. module cards' hue orb) */
+.glass__fx > .glass__orb {
+  display: none;
+}
+
+/* 1040px specular pool */
+.glass__fx > i:first-child {
+  scale: 8;
+  background: radial-gradient(
+    closest-side,
+    hsl(0 0% 100% / 0.12),
+    hsl(var(--brand-h) 60% 80% / 0.04) 35%,
+    transparent 65%
+  );
+}
+
+/* 520px rim highlight */
+.glass__rim > i {
+  scale: 4;
+  background: radial-gradient(closest-side, hsl(0 0% 100% / 0.75), transparent 60%);
+}
+
+.glass--strong {
+  --tint: var(--glass-tint-strong);
+}
+
+.glass--pill {
+  --r: var(--r-pill);
+  --blur: var(--glass-blur-sm);
+}
+
+.glass--interactive {
+  cursor: pointer;
+}
+
+.glass--interactive:hover {
+  --tint: var(--glass-tint-strong);
+  box-shadow:
+    var(--glass-rim),
+    0 3px 36px hsl(var(--shadow-c) / 0.3),
+    0 30px 70px -30px hsl(var(--brand-h) 60% 30% / 0.35);
+}
+
+/* Small glass controls (buttons, chips) */
+.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.12), hsl(0 0% 100% / 0.04));
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
+  box-shadow: var(--glass-rim), 0 8px 24px -12px hsl(var(--shadow-c) / 0.6);
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.glass-btn:hover {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.07));
+}
+
+.glass-btn--icon {
+  padding: 0;
+  width: 40px;
+}
+
+.glass-btn--primary {
+  color: hsl(240 12% 8%);
+  font-weight: 600;
+  background: linear-gradient(180deg, hsl(0 0% 100%), hsl(240 8% 84%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100%),
+    inset 0 -1px 0 hsl(240 10% 60% / 0.5),
+    0 10px 30px -12px var(--accent-glow);
+}
+
+.glass-btn--primary:hover {
+  background: linear-gradient(180deg, hsl(0 0% 100%), hsl(240 10% 90%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100%),
+    inset 0 -1px 0 hsl(240 10% 60% / 0.5),
+    0 14px 36px -10px var(--accent-glow);
+}
+
+.glass-btn:focus-visible,
+.glass:focus-visible {
+  outline: 2px solid var(--brand-300);
+  outline-offset: 3px;
+}
+
+/* Badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  background: hsl(0 0% 100% / 0.08);
+  box-shadow: inset 0 0 0 0.5px hsl(0 0% 100% / 0.14);
+  white-space: nowrap;
+}
+
+.chip--up {
+  color: var(--positive);
+  background: hsl(152 70% 50% / 0.12);
+}
+
+.chip--down {
+  color: var(--negative);
+  background: hsl(352 90% 60% / 0.12);
+}
+
+.chip--brand {
+  color: var(--accent);
+  background: hsl(var(--brand-h) 60% 60% / 0.12);
+  box-shadow: inset 0 0 0 0.5px hsl(var(--brand-h) 70% 75% / 0.25);
+}
+
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: hsl(0 0% 100% / 0.08);
+  box-shadow: inset 0 -1px 0 hsl(0 0% 0% / 0.3), inset 0 0 0 0.5px hsl(0 0% 100% / 0.16);
+}
+
+/*
+ * Controls sitting on a glass panel don't need their own backdrop blur — the
+ * panel already frosts what is behind. Nested backdrop filters each allocate a
+ * full render surface and are re-run every frame the background animates.
+ */
+.glass .glass-btn,
+.glass .segmented {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Low quality tier: cheaper frost, same look. */
+[data-quality='low'] .glass {
+  --blur: 14px;
+}
+
+[data-quality='low'] .glass-btn {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The primary button keeps its own solid background and dark text. */
+[data-quality='low'] .glass-btn:not(.glass-btn--primary) {
+  background: linear-gradient(180deg, hsl(265 30% 40% / 0.35), hsl(265 30% 30% / 0.2));
+}

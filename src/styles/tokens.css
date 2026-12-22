@@ -1,0 +1,90 @@
+/*
+ * GapCore design tokens.
+ * Glass recipe adapted from the Apple macOS 27 UI Kit (Liquid Glass):
+ *   - frost blur 6px on controls, 30px on large panels, saturation 1.2–2
+ *   - specular rim: inset ±1px highlights, inset 0 40px 30px -40px top glow
+ *   - lateral rim highlights at ±1.25px, soft ambient shadow 0 3px 36px
+ *   - capsule radius (50) for controls, continuous corners elsewhere
+ */
+:root {
+  color-scheme: dark;
+
+  /* Brand — purple scale. Change --brand-h to re-tint the whole platform. */
+  --brand-h: 266;
+  --brand-50: hsl(var(--brand-h) 100% 97%);
+  --brand-100: hsl(var(--brand-h) 100% 93%);
+  --brand-200: hsl(var(--brand-h) 96% 86%);
+  --brand-300: hsl(var(--brand-h) 94% 77%);
+  --brand-400: hsl(var(--brand-h) 90% 68%);
+  --brand-500: hsl(var(--brand-h) 84% 58%);
+  --brand-600: hsl(var(--brand-h) 74% 50%);
+  --brand-700: hsl(var(--brand-h) 70% 41%);
+  --brand-800: hsl(var(--brand-h) 68% 31%);
+  --brand-900: hsl(var(--brand-h) 66% 20%);
+  --brand-950: hsl(var(--brand-h) 70% 7%);
+
+  --accent-magenta: hsl(312 90% 66%);
+  --accent-cyan: hsl(var(--cyan-h) 95% 64%);
+  --positive: hsl(152 70% 56%);
+  --negative: hsl(352 90% 66%);
+  --warning: hsl(38 96% 62%);
+
+  /* Surfaces — near-black graphite; purple is reserved for accents. */
+  --bg: hsl(240 8% 3%);
+  --text: hsl(240 10% 98%);
+  --text-2: hsl(240 6% 82% / 0.84);
+  --text-3: hsl(240 5% 72% / 0.56);
+  --hairline: hsl(0 0% 100% / 0.1);
+
+  /* Brand accent for small details (focus, active states, glows) */
+  --accent: hsl(var(--brand-h) 95% 74%);
+  --accent-glow: hsl(var(--brand-h) 95% 62% / 0.6);
+
+  /* Glass */
+  --glass-tint: hsl(240 10% 80% / 0.055);
+  --glass-tint-strong: hsl(240 10% 82% / 0.1);
+  --glass-blur: 24px;
+  --glass-blur-sm: 14px;
+  --glass-sat: 180%;
+  --glass-rim: inset 0 1px 0 0 hsl(0 0% 100% / 0.28), inset 0 -1px 0 0 hsl(0 0% 100% / 0.07),
+    inset 1.25px 0 0 -0.75px hsl(0 0% 100% / 0.22), inset -1.25px 0 0 -0.75px hsl(0 0% 100% / 0.22),
+    inset 0 40px 30px -40px hsl(0 0% 100% / 0.22);
+  --glass-shadow: 0 3px 36px hsl(240 20% 1% / 0.35), 0 24px 60px -28px hsl(240 20% 1% / 0.8);
+
+  /* Shape */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 520ms;
+
+  --font: 'Inter', -apple-system, 'SF Pro Display', 'Segoe UI Variable', system-ui, sans-serif;
+
+  /* Theme-aware helpers (overridden by [data-theme] blocks in theme.css) */
+  --ov: 0 0% 100%; /* neutral overlay: fills/hairlines drawn over a surface */
+  --pop: hsl(240 8% 14% / 0.94); /* tooltips and popovers */
+  --pop-solid: hsl(240 8% 12%);
+  --fade-c: 240 8% 5%; /* top-bar frost band */
+  --ring: hsl(240 8% 9%); /* cut-out ring around badges */
+  --sunk-c: 240 10% 5%; /* recessed panels */
+  --shadow-c: 240 20% 1%; /* drop shadows */
+  --scrim: hsl(240 10% 3% / 0.55); /* behind modals and the side panel */
+  --scrim-strong: hsl(240 10% 3% / 0.62);
+  --scrim-soft: hsl(240 8% 4% / 0.45);
+  --ghost-bg: linear-gradient(180deg, hsl(240 8% 24% / 0.95), hsl(240 8% 16% / 0.95)); /* card while dragging */
+  --text-lift: 0%; /* how much to darken pale text colors on light themes */
+  --brand-text-100: var(--brand-100);
+  --brand-text-200: var(--brand-200);
+  --brand-text-300: var(--brand-300);
+
+  --rail-w: 76px;
+  --topbar-h: 64px;
+}

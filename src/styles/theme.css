@@ -1,0 +1,475 @@
+/*
+ * Theme overrides. The default (night) look lives in tokens.css; each
+ * [data-theme] block below re-points the tokens and patches the few places that
+ * hard-code dark surfaces. Switch themes in the profile menu (Meu perfil).
+ */
+
+/* ───────────────────────── Aurora: off-white + orange ───────────────────────── */
+
+:root[data-theme='sunrise'] {
+  color-scheme: light;
+
+  /* Brand: orange, anchored on #FF5C00 */
+  --brand-h: 22;
+  --brand-50: hsl(28 100% 97%);
+  --brand-100: hsl(28 100% 92%);
+  --brand-200: hsl(28 100% 82%);
+  --brand-300: hsl(25 100% 70%);
+  --brand-400: hsl(23 100% 59%);
+  --brand-500: hsl(22 100% 50%);
+  --brand-600: hsl(20 100% 45%);
+  --brand-700: hsl(18 95% 38%);
+  --brand-800: hsl(16 90% 30%);
+  --brand-900: hsl(14 85% 20%);
+  --brand-950: hsl(14 80% 9%);
+
+  --accent-magenta: hsl(8 100% 55%);
+  --cyan-h: 30;
+  --accent-cyan: hsl(38 100% 50%);
+  --positive: hsl(152 62% 36%);
+  --negative: hsl(352 80% 50%);
+  --warning: hsl(36 100% 44%);
+
+  --bg: hsl(30 20% 97%);
+  --text: hsl(20 30% 11%);
+  --text-2: hsl(20 18% 24% / 0.9);
+  --text-3: hsl(20 12% 34% / 0.72);
+  --hairline: hsl(22 40% 25% / 0.13);
+
+  --accent: hsl(21 100% 46%);
+  --accent-glow: hsl(22 100% 50% / 0.38);
+
+  --glass-tint: hsl(0 0% 100% / 0.1);
+  --glass-tint-strong: hsl(0 0% 100% / 0.2);
+  --glass-sat: 190%;
+  --glass-rim: inset 0 0 0 1px hsl(24 45% 38% / 0.1), inset 0 1px 0 0 hsl(0 0% 100% / 1),
+    inset 1.25px 0 0 -0.75px hsl(0 0% 100% / 0.9), inset -1.25px 0 0 -0.75px hsl(0 0% 100% / 0.9),
+    inset 0 -1px 0 0 hsl(24 45% 38% / 0.06), inset 0 40px 30px -40px hsl(0 0% 100% / 0.9);
+  --glass-shadow: 0 4px 30px hsl(24 60% 40% / 0.12), 0 26px 56px -30px hsl(22 70% 38% / 0.45);
+
+  --ov: 24 70% 38%;
+  --pop: hsl(0 0% 100% / 0.55);
+  --pop-solid: hsl(36 40% 99%);
+  --fade-c: 30 20% 97%;
+  --ring: hsl(30 20% 97%);
+  --sunk-c: 30 40% 94%;
+  --menu-tint: hsl(0 0% 100% / 0.18);
+  --shadow-c: 22 55% 32%;
+  --scrim: hsl(30 25% 96% / 0.5);
+  --scrim-strong: hsl(24 30% 35% / 0.38);
+  --scrim-soft: hsl(30 25% 96% / 0.4);
+  --ghost-bg: linear-gradient(180deg, hsl(0 0% 100% / 0.95), hsl(28 100% 97% / 0.92));
+  --text-lift: 38%;
+  --brand-text-100: hsl(18 100% 40%);
+  --brand-text-200: hsl(20 100% 42%);
+  --brand-text-300: hsl(22 100% 44%);
+}
+
+/* Every module carries its own hue (purple, blue, magenta…): one orange family instead. */
+[data-theme='sunrise'] [style*='--h']:not(.world [style*='--h']) {
+  --h: 22 !important;
+}
+
+[data-theme='sunrise'] ::selection {
+  background: hsl(22 100% 60% / 0.35);
+}
+
+/* Cards that ask for a hue tint (stats, widgets) stay white on the light theme. */
+[data-theme='sunrise'] .glass[style*='--tint'] {
+  --tint: hsl(0 0% 100% / 0.12) !important;
+}
+
+[data-theme='sunrise'] .bg__grain {
+  opacity: 0.05;
+}
+
+/* Greeting / page titles: the gradient needs a darker start on a light page. */
+[data-theme='sunrise'] .home__title em,
+[data-theme='sunrise'] .world__title em {
+  background: linear-gradient(100deg, hsl(16 100% 48%), hsl(24 100% 50%) 50%, hsl(36 100% 47%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Glass controls */
+[data-theme='sunrise'] .glass-btn {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.38), hsl(0 0% 100% / 0.12));
+  box-shadow: var(--glass-rim), 0 6px 18px -10px hsl(22 60% 35% / 0.35);
+}
+
+[data-theme='sunrise'] .glass-btn:hover {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.85), hsl(28 100% 96% / 0.5));
+}
+
+[data-theme='sunrise'] .glass-btn--primary {
+  color: #fff;
+  background: linear-gradient(180deg, hsl(24 100% 56%), hsl(18 100% 47%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.45),
+    inset 0 -1px 0 hsl(14 100% 30% / 0.25),
+    0 10px 26px -10px hsl(20 100% 45% / 0.7);
+}
+
+[data-theme='sunrise'] .glass-btn--primary:hover {
+  background: linear-gradient(180deg, hsl(25 100% 60%), hsl(19 100% 50%));
+}
+
+[data-theme='sunrise'][data-quality='low'] .glass-btn:not(.glass-btn--primary) {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.9), hsl(0 0% 100% / 0.65));
+}
+
+/* Brand tile and avatar in the top bar */
+[data-theme='sunrise'] .logo {
+  background: linear-gradient(150deg, hsl(24 100% 58%), hsl(16 100% 46%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.5),
+    0 8px 22px -8px hsl(20 100% 45% / 0.7);
+}
+
+[data-theme='sunrise'] .logo svg {
+  filter: drop-shadow(0 1px 2px hsl(14 100% 25% / 0.35));
+}
+
+[data-theme='sunrise'] .avatar {
+  background: linear-gradient(160deg, hsl(24 100% 58%), hsl(16 100% 46%));
+  color: #fff;
+}
+
+/* Dock: orange-tinted glass, active item is solid orange */
+[data-theme='sunrise'] .dock__item {
+  color: hsl(20 100% 42%);
+  background: linear-gradient(180deg, hsl(24 100% 62% / 0.2), hsl(22 100% 55% / 0.06));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.8),
+    inset 0 0 0 1px hsl(22 100% 50% / 0.22);
+}
+
+[data-theme='sunrise'] .dock__item:not(.is-active):hover {
+  color: hsl(18 100% 36%);
+}
+
+[data-theme='sunrise'] .dock__item.is-active {
+  color: #fff;
+  background: linear-gradient(180deg, hsl(24 100% 58%), hsl(18 100% 47%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.5),
+    inset 0 -1px 0 hsl(14 100% 30% / 0.25),
+    0 8px 24px -6px hsl(20 100% 48% / 0.7);
+}
+
+[data-theme='sunrise'] .dock__item--ghost {
+  box-shadow: inset 0 0 0 1px hsl(22 40% 30% / 0.25);
+}
+
+[data-theme='sunrise'] .dock__tip,
+[data-theme='sunrise'] .spark__tip {
+  box-shadow: var(--glass-rim), 0 10px 26px -10px hsl(22 60% 30% / 0.4);
+}
+
+/* ───────────────────── Profile → Aparência (theme picker) ───────────────────── */
+
+.prefs {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: hsl(240 10% 3% / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+[data-theme='sunrise'] .prefs {
+  background: hsl(24 40% 30% / 0.28);
+}
+
+.prefs__panel {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 22px;
+  --r: 28px;
+}
+
+.prefs__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.prefs__head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.prefs__head b {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.prefs__head small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prefs__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.prefs__sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.prefs__themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 20px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  background: hsl(var(--ov) / 0.05);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.theme-card:hover {
+  transform: translateY(-2px);
+}
+
+.theme-card:focus-visible {
+  outline: 2px solid var(--brand-300);
+  outline-offset: 3px;
+}
+
+.theme-card.is-on {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 10px 30px -14px var(--accent-glow);
+}
+
+.theme-card__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.theme-card__hint {
+  padding: 0 4px 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+.theme-card__check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent);
+}
+
+/* Miniature of each theme, drawn with fixed colors so it always shows its own look */
+.theme-prev {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--p-bg);
+  box-shadow: inset 0 0 0 1px hsl(0 0% 50% / 0.18);
+}
+
+.theme-prev--night {
+  --p-bg: radial-gradient(120% 100% at 0% 0%, hsl(266 45% 16%), hsl(240 8% 5%));
+  --p-card: hsl(0 0% 100% / 0.09);
+  --p-line: hsl(0 0% 100% / 0.3);
+  --p-a: hsl(266 84% 62%);
+  --p-b: hsl(312 90% 66%);
+}
+
+.theme-prev--sunrise {
+  --p-bg: radial-gradient(120% 100% at 0% 0%, hsl(28 100% 90%), hsl(36 33% 96%));
+  --p-card: hsl(0 0% 100% / 0.85);
+  --p-line: hsl(20 30% 20% / 0.28);
+  --p-a: hsl(22 100% 50%);
+  --p-b: hsl(8 100% 55%);
+}
+
+.theme-prev__dock {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 0;
+  border-radius: 8px;
+  background: var(--p-card);
+}
+
+.theme-prev__dock i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-line);
+}
+
+.theme-prev__dock i:first-child {
+  background: linear-gradient(150deg, var(--p-a), var(--p-b));
+}
+
+.theme-prev__title {
+  position: absolute;
+  left: 32px;
+  top: 12px;
+  width: 54px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--p-line), var(--p-a) 60%, var(--p-b));
+}
+
+.theme-prev__card {
+  position: absolute;
+  top: 28px;
+  height: 56px;
+  width: 38px;
+  border-radius: 9px;
+  background: var(--p-card);
+  box-shadow: inset 0 0 0 1px hsl(0 0% 50% / 0.12);
+}
+
+.theme-prev__card::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 5px;
+  background: linear-gradient(150deg, var(--p-a), var(--p-b));
+}
+
+.theme-prev__card::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 8px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--p-line);
+}
+
+.prefs__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .prefs__themes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────── World on the light theme ───────────────────────── */
+
+[data-theme='sunrise'] .world__map {
+  background:
+    radial-gradient(ellipse 70% 60% at 40% 50%, hsl(28 100% 94%), transparent 72%),
+    hsl(30 30% 98%);
+  box-shadow:
+    inset 0 0 0 1px hsl(22 40% 30% / 0.14),
+    0 24px 60px -34px hsl(22 70% 38% / 0.4);
+}
+
+[data-theme='sunrise'] .world__halo::before {
+  background: radial-gradient(
+    closest-side,
+    hsl(22 100% 58% / 0.5) 72%,
+    hsl(22 100% 58% / 0.2) 78%,
+    hsl(22 100% 58% / 0.06) 88%,
+    transparent 100%
+  );
+}
+
+[data-theme='sunrise'] .world__canvas .maplibregl-ctrl-attrib,
+[data-theme='sunrise'] .world__readout {
+  background: hsl(0 0% 100% / 0.78);
+}
+
+[data-theme='sunrise'] .world__canvas .maplibregl-ctrl-attrib-button {
+  filter: none;
+}
+
+/* The map under it is vivid orange: stay white instead of picking up its color. */
+[data-theme='sunrise'] .world__panel {
+  background: linear-gradient(hsl(0 0% 100% / 0.5), hsl(0 0% 100% / 0.5)), var(--pop-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(110%);
+  backdrop-filter: blur(28px) saturate(110%);
+}
+
+[data-theme='sunrise'] .world__intro-icon,
+[data-theme='sunrise'] .world__soon-icon {
+  color: #fff;
+  background: linear-gradient(145deg, hsl(24 100% 58%), hsl(16 100% 46%));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4), 0 8px 24px -8px hsl(20 100% 48% / 0.7);
+}
+
+/* ───────────────────────── CRM cards on the light theme ───────────────────────── */
+
+[data-theme='sunrise'] .crm-card {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.34), hsl(0 0% 100% / 0.14));
+  box-shadow: var(--glass-rim), 0 8px 20px -12px hsl(22 60% 35% / 0.35);
+}
+
+[data-theme='sunrise'] .crm-card:hover {
+  background: linear-gradient(180deg, hsl(0 0% 100%), hsl(28 100% 98%));
+}
+
+/* ───────────────────── Modals, side panel, dragging ───────────────────── */
+
+/* Content-heavy surfaces need more body than the cards on the page. */
+[data-theme='sunrise'] .crm-modal.glass,
+[data-theme='sunrise'] .crm-drawer.glass,
+[data-theme='sunrise'] .prefs__panel.glass {
+  --tint: hsl(0 0% 100% / 0.62);
+}
+
+[data-theme='sunrise'] .crm-ghost {
+  filter: drop-shadow(0 22px 26px hsl(22 55% 32% / 0.3));
+}

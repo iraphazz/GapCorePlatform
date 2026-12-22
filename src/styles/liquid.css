@@ -1,0 +1,829 @@
+/*
+ * Liquid glass, everywhere it moves: dropdowns (GlassSelect), the sliding
+ * bubble of segmented menus, livelier buttons and things that appear on screen
+ * by fading in from a blur. Theme tokens first, then components.
+ */
+
+:root {
+  --pop-glass: hsl(240 8% 13% / 0.82);
+  --pop-glass-rim: inset 0 0 0 1px hsl(0 0% 100% / 0.1), inset 0 1px 0 hsl(0 0% 100% / 0.14);
+  --pop-glass-shadow: 0 18px 50px -12px hsl(240 30% 2% / 0.75), 0 2px 10px hsl(240 30% 2% / 0.4);
+  --bubble-bg: linear-gradient(180deg, hsl(0 0% 100% / 0.2), hsl(0 0% 100% / 0.07));
+  --bubble-rim: inset 0 0 0 1px hsl(0 0% 100% / 0.16), inset 0 1px 0 hsl(0 0% 100% / 0.32), inset 0 -1px 0 hsl(0 0% 0% / 0.2);
+  --bubble-shadow: 0 6px 18px -6px hsl(240 30% 2% / 0.8);
+}
+
+:root[data-theme='sunrise'] {
+  --pop-glass: hsl(36 40% 99% / 0.8);
+  --pop-glass-rim: inset 0 0 0 1px hsl(24 45% 38% / 0.12), inset 0 1px 0 hsl(0 0% 100%);
+  --pop-glass-shadow: 0 18px 48px -14px hsl(22 55% 32% / 0.42), 0 2px 10px hsl(22 55% 32% / 0.12);
+  --bubble-bg: linear-gradient(180deg, hsl(0 0% 100% / 0.98), hsl(30 60% 97% / 0.86));
+  --bubble-rim: inset 0 0 0 1px hsl(24 45% 38% / 0.1), inset 0 1px 0 hsl(0 0% 100%), inset 0 -1px 0 hsl(24 45% 38% / 0.08);
+  --bubble-shadow: 0 6px 16px -6px hsl(22 60% 35% / 0.45), 0 1px 3px hsl(22 60% 35% / 0.18);
+}
+
+/* The page keeps room for its scrollbar, so nothing jumps sideways when a
+   short screen (no scrollbar) follows a long one. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ── GlassSelect: the trigger ─────────────────────────────────────────── */
+
+.gsel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.gsel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gsel__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gsel__value.is-empty {
+  color: var(--text-3);
+}
+
+.gsel__icon {
+  display: inline-flex;
+  color: var(--text-2);
+}
+
+.gsel__chev {
+  flex: none;
+  color: var(--text-3);
+  transition: transform var(--dur-2) var(--ease-spring), color var(--dur-2);
+}
+
+.gsel.is-open .gsel__chev {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.gsel--pill {
+  height: 42px;
+  max-width: 260px;
+  padding: 0 12px 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  background: linear-gradient(180deg, hsl(var(--ov) / 0.09), hsl(var(--ov) / 0.04));
+  box-shadow: var(--glass-rim), 0 6px 18px -12px hsl(var(--shadow-c) / 0.5);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+}
+
+.gsel--pill:not(:disabled):hover,
+.gsel--pill.is-open {
+  background: linear-gradient(180deg, hsl(var(--ov) / 0.14), hsl(var(--ov) / 0.06));
+  transform: translateY(-1px);
+}
+
+[data-theme='sunrise'] .gsel--pill {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.5), hsl(0 0% 100% / 0.18));
+}
+
+[data-theme='sunrise'] .gsel--pill:not(:disabled):hover,
+[data-theme='sunrise'] .gsel--pill.is-open {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.9), hsl(28 100% 97% / 0.55));
+}
+
+.gsel--pill:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.gsel--field {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 14.5px;
+  background: none;
+}
+
+.gsel--chip {
+  height: 34px;
+  max-width: 220px;
+  padding: 0 10px 0 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 550;
+  background: hsl(var(--ov) / 0.08);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.gsel--chip:not(:disabled):hover,
+.gsel--chip.is-open {
+  background: hsl(var(--ov) / 0.13);
+}
+
+.gsel:focus-visible {
+  outline: 2px solid var(--brand-300);
+  outline-offset: 2px;
+}
+
+.crm-field__box:has(.gsel.is-open) {
+  box-shadow: inset 0 0 0 1.5px var(--brand-300);
+}
+
+/* ── GlassSelect: the list ────────────────────────────────────────────── */
+
+.gsel-pop {
+  position: fixed;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-width: min(380px, calc(100vw - 16px));
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--pop-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: var(--pop-glass-rim), var(--pop-glass-shadow);
+  transform-origin: top center;
+  scrollbar-width: thin;
+}
+
+.gsel-pop.is-up {
+  transform-origin: bottom center;
+}
+
+/* Specular sheen across the top of the panel */
+.gsel-pop::before {
+  content: '';
+  position: sticky;
+  top: -6px;
+  display: block;
+  height: 0;
+  margin: -6px -6px 0;
+  pointer-events: none;
+  box-shadow: 0 0 40px 18px hsl(0 0% 100% / 0.07);
+}
+
+.gsel-opt {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 13.5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gsel-opt > :not(.gsel-bubble) {
+  position: relative;
+  z-index: 1;
+}
+
+.gsel-opt__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.gsel-opt__text,
+.gsel-opt__text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gsel-opt__text small {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+.gsel-opt.is-selected {
+  font-weight: 600;
+}
+
+.gsel-opt__check {
+  flex: none;
+  color: var(--accent);
+}
+
+.gsel-opt__icon {
+  display: inline-flex;
+  color: var(--text-2);
+}
+
+.gsel-opt.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gsel-bubble {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--bubble-bg);
+  box-shadow: var(--bubble-rim), var(--bubble-shadow);
+}
+
+.gsel-empty {
+  margin: 10px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* ── Segmented menus: a glass bubble that glides and squishes ─────────── */
+
+.segmented {
+  position: relative;
+  isolation: isolate;
+}
+
+.segmented__thumb {
+  position: absolute;
+  inset: 4px auto 4px 0;
+  z-index: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.segmented__thumb > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--bubble-bg);
+  box-shadow: var(--bubble-rim), var(--bubble-shadow);
+}
+
+/* The specular highlight riding on top of the bubble */
+.segmented__thumb > i::before {
+  content: '';
+  position: absolute;
+  inset: 1px 12% auto;
+  height: 45%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0));
+  opacity: 0.7;
+}
+
+[data-theme='sunrise'] .segmented__thumb > i::before {
+  opacity: 1;
+}
+
+/* A soft brand glow under the bubble */
+.segmented__thumb::after {
+  content: '';
+  position: absolute;
+  inset: auto 18% -3px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--brand-h) 100% 60% / 0.35);
+  filter: blur(5px);
+}
+
+.segmented__opt {
+  z-index: 1;
+  transition:
+    color var(--dur-2),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.segmented__opt:not(.is-active):hover {
+  color: var(--text-2);
+}
+
+.segmented__opt:active {
+  transform: scale(0.95);
+}
+
+
+/* ── Buttons: lift, sheen, squish ─────────────────────────────────────── */
+
+a.glass-btn {
+  text-decoration: none;
+}
+
+.glass-btn {
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform 420ms var(--ease-spring),
+    color var(--dur-2);
+}
+
+/* A streak of light that sweeps across on hover */
+.glass-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px -60%;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, hsl(0 0% 100% / 0.38) 50%, transparent);
+  transform: skewX(-18deg) translateX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-btn:not(:disabled):hover {
+  transform: translateY(-1.5px);
+}
+
+.glass-btn:not(:disabled):hover::after {
+  animation: lg-sheen 900ms var(--ease-out);
+}
+
+.glass-btn:not(:disabled):active {
+  transform: translateY(0) scale(0.95);
+  transition-duration: 120ms;
+}
+
+.glass-btn--primary:not(:disabled):hover {
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.5),
+    inset 0 -1px 0 hsl(14 100% 30% / 0.25),
+    0 14px 34px -10px var(--accent-glow),
+    0 0 0 4px hsl(var(--brand-h) 100% 60% / 0.12);
+}
+
+.glass-btn--icon:not(:disabled):hover > svg {
+  animation: lg-wiggle 520ms var(--ease-spring);
+}
+
+@keyframes lg-sheen {
+  0% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(420%);
+  }
+}
+
+@keyframes lg-wiggle {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* ── Things that appear: fade in out of a blur ────────────────────────── */
+
+.lg-appear {
+  animation: lg-appear 460ms var(--ease-out) both;
+}
+
+@keyframes lg-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ── Drag cursor: a hand with an outline, visible on light and dark ───── */
+
+body .crm-board .crm-card.is-draggable {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Crect x='6' y='9' width='14' height='11' rx='5' fill='white'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='white' stroke-width='4.6'%3E%3Cpath d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/g%3E%3Cg stroke='%231a120c' stroke-width='1.8'%3E%3Cpath d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 13 12, grab;
+}
+
+body .crm-board.is-dragging,
+body .crm-board.is-dragging * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Crect x='5' y='9' width='15' height='11' rx='5' fill='white'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='white' stroke-width='4.6'%3E%3Cpath d='M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3Cg stroke='%231a120c' stroke-width='1.8'%3E%3Cpath d='M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 13 12, grabbing !important;
+}
+
+body:has(.crm-ghost),
+body:has(.crm-ghost) * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Crect x='5' y='9' width='15' height='11' rx='5' fill='white'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='white' stroke-width='4.6'%3E%3Cpath d='M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3Cg stroke='%231a120c' stroke-width='1.8'%3E%3Cpath d='M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 13 12, grabbing !important;
+}
+
+/* ── Arrastar para fechar: venda realizada / venda perdida ────────────── */
+
+.crm-closezone {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 260px !important;
+  padding: 14px 18px !important;
+  border-radius: 22px !important;
+  color: var(--text) !important;
+  text-align: left;
+  background:
+    radial-gradient(120% 140% at 0% 0%, hsl(var(--zone-h) 80% 60% / 0.2), transparent 60%),
+    linear-gradient(180deg, hsl(0 0% 100% / 0.12), hsl(0 0% 100% / 0.04)),
+    var(--pop-glass) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  box-shadow:
+    var(--pop-glass-rim),
+    inset 0 0 0 1.5px hsl(var(--zone-h) 75% 55% / 0.35),
+    0 20px 46px -16px hsl(var(--zone-h) 70% 30% / 0.55) !important;
+  transition:
+    transform 380ms var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out),
+    background var(--dur-2) !important;
+}
+
+.crm-closezone--won {
+  --zone-h: 152;
+}
+
+.crm-closezone--lost {
+  --zone-h: 352;
+}
+
+/* The light streak on the glass */
+.crm-closezone::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 55%;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.22), transparent);
+  pointer-events: none;
+}
+
+.crm-closezone__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(180deg, hsl(var(--zone-h) 70% 52%), hsl(var(--zone-h) 72% 40%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.35),
+    0 6px 16px -6px hsl(var(--zone-h) 70% 35% / 0.8);
+  transition: transform 380ms var(--ease-spring);
+}
+
+.crm-closezone__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crm-closezone__text b {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.crm-closezone small {
+  color: var(--text-2) !important;
+  opacity: 1 !important;
+}
+
+.crm-closezone.is-over {
+  transform: translateY(-6px) scale(1.06) !important;
+  background:
+    radial-gradient(130% 160% at 0% 0%, hsl(var(--zone-h) 80% 60% / 0.38), transparent 65%),
+    linear-gradient(180deg, hsl(0 0% 100% / 0.16), hsl(0 0% 100% / 0.05)),
+    var(--pop-glass) !important;
+  box-shadow:
+    var(--pop-glass-rim),
+    inset 0 0 0 2px hsl(var(--zone-h) 75% 55% / 0.7),
+    0 0 0 6px hsl(var(--zone-h) 75% 55% / 0.14),
+    0 26px 56px -16px hsl(var(--zone-h) 70% 30% / 0.7) !important;
+}
+
+.crm-closezone.is-over .crm-closezone__icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+/* ── Dropdowns built by hand (EntityPicker) use the same glass ────────── */
+
+.crm-picker__menu.crm-picker__menu {
+  background: var(--pop-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: var(--pop-glass-rim), var(--pop-glass-shadow);
+  border-radius: 18px;
+  animation: lg-appear 280ms var(--ease-out) both;
+}
+
+.crm-picker__menu.crm-picker__menu::before,
+.crm-picker__menu.crm-picker__menu::after {
+  display: none;
+}
+
+.crm-picker__menu button {
+  transition: background var(--dur-1);
+}
+
+.crm-picker__menu button:hover,
+.crm-picker__menu button[aria-selected='true'] {
+  background: var(--bubble-bg) !important;
+  box-shadow: var(--bubble-rim);
+}
+
+/* ── GlassDatePicker: calendar (and time) in glass ────────────────────── */
+
+.gdp-trigger .gsel__chev {
+  transform: none !important;
+}
+
+.gdp-trigger.gsel--pill {
+  max-width: 220px;
+}
+
+.gdp-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--text-3);
+}
+
+.gdp-clear:hover {
+  color: var(--text);
+  background: hsl(var(--ov) / 0.1);
+}
+
+.gdp {
+  flex-direction: row !important;
+  gap: 10px !important;
+  max-width: calc(100vw - 16px) !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+}
+
+.gdp__cal {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gdp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 2px 4px;
+  overflow: hidden;
+}
+
+.gdp__head b {
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.gdp__nav {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text-2);
+  background: hsl(var(--ov) / 0.06);
+  cursor: pointer;
+  transition:
+    background var(--dur-1),
+    transform 300ms var(--ease-spring);
+}
+
+.gdp__nav:hover {
+  color: var(--text);
+  background: hsl(var(--ov) / 0.12);
+}
+
+.gdp__nav:active {
+  transform: scale(0.88);
+}
+
+.gdp__week,
+.gdp__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.gdp__week span {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.gdp__day,
+.gdp-time__opt {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-1),
+    color var(--dur-1);
+}
+
+.gdp__day > span:last-child,
+.gdp-time__opt > span:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.gdp__day:hover:not(.is-off),
+.gdp__day.is-focus:not(.is-selected),
+.gdp-time__opt:hover {
+  background: hsl(var(--ov) / 0.08);
+}
+
+.gdp__day.is-out {
+  color: var(--text-3);
+  opacity: 0.6;
+}
+
+.gdp__day.is-today:not(.is-selected) {
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px hsl(var(--brand-h) 90% 55% / 0.45);
+}
+
+.gdp__day.is-selected,
+.gdp-time__opt[aria-selected='true'] {
+  color: #fff;
+  font-weight: 650;
+}
+
+.gdp__day.is-off {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* The chosen day / hour: an orange glass drop */
+.gdp__bubble {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, hsl(var(--brand-h) 100% 58%), hsl(calc(var(--brand-h) - 4) 100% 47%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.45),
+    inset 0 -1px 0 hsl(14 100% 30% / 0.25),
+    0 6px 14px -6px hsl(var(--brand-h) 100% 45% / 0.8);
+}
+
+.gdp__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 2px 0;
+  border-top: 1px solid var(--hairline);
+  margin-top: 2px;
+}
+
+.gdp__foot .crm-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gdp__done {
+  height: 32px;
+  margin-left: auto;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.gdp-time {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 104px;
+  padding-left: 10px;
+  border-left: 1px solid var(--hairline);
+}
+
+.gdp-time__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gdp-time__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  height: 286px;
+}
+
+.gdp-time__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  padding: 4px 0;
+}
+
+.gdp-time__col::-webkit-scrollbar {
+  display: none;
+}
+
+.gdp-time__opt {
+  flex: none;
+  height: 30px;
+}
+
+@media (max-width: 460px) {
+  .gdp--time {
+    flex-direction: column !important;
+  }
+  .gdp-time {
+    width: auto;
+    padding: 8px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .gdp-time__cols {
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn:not(:disabled):hover,
+  .glass-btn:not(:disabled):active {
+    transform: none;
+  }
+  .glass-btn::after,
+  .lg-appear,
+  .crm-picker__menu {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .gsel-pop {
+    display: none;
+  }
+}

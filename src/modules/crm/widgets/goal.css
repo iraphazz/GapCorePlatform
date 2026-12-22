@@ -1,0 +1,68 @@
+/* Metas: the progress bar and the home widget (the home screen loads this without the CRM screen's styles). */
+
+.crm-goal__bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: hsl(var(--ov) / 0.08);
+}
+
+.crm-goal__done,
+.crm-goal__ahead {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+}
+
+.crm-goal__done {
+  background: var(--accent);
+}
+
+.crm-goal__ahead {
+  background: hsl(var(--brand-h) 70% 65% / 0.25);
+}
+
+.crm-goal__bar.is-done .crm-goal__done,
+.crm-goal__bar.is-on .crm-goal__done {
+  background: var(--positive);
+}
+
+.crm-goal__bar.is-near .crm-goal__done {
+  background: var(--warning);
+}
+
+.crm-goal__bar.is-behind .crm-goal__done {
+  background: var(--negative);
+}
+
+.crm-goal-widget__body {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 0 0;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  background: none;
+}
+
+.crm-goal-widget__pct {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.crm-goal-widget__nums {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.crm-goal-widget__body small {
+  font-size: 12px;
+  color: var(--text-3);
+}
